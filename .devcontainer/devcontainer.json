@@ -1,0 +1,20 @@
+{
+  "name": "Farm example (C++)",
+  "build": { "dockerfile": "Dockerfile" },
+  // The same folder as in the README's docker commands, so that both can share build/.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/example,type=bind",
+  "workspaceFolder": "/workspaces/example",
+  "postCreateCommand": "cmake --preset unix-debug",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "vadimcn.vscode-lldb"
+      ],
+      "settings": {
+        "cmake.useCMakePresets": "always"
+      }
+    }
+  }
+}
